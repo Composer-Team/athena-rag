@@ -1,0 +1,26 @@
+# Embedding
+embedding_model: "infly/INF-retriever-v1-1.5b"
+emb_api_url: "http://localhost:8000/v1/embeddings"
+
+# Milvus
+milvus_uri: "http://localhost:19530"
+milvus_token: "root:Milvus"
+collection_name: "my_collection"
+vector_field: "embedding"
+search_limit: 5
+search_params: {"metric_type": "COSINE", "params": {"ef": 64}}
+output_fields: ["id", "text"]
+
+# LLM
+llm_model: "llama3"
+llm_provider: "ollama"
+batch_size: 4
+
+# Input/output
+input_file: "prompts.json"        # JSON: [{"question": "...", ...}, ...]
+groundtruth_file: "answers.json"  # JSON: ["answer1", "answer2", ...]
+output_file: "results.csv"
+
+# Metrics
+collect_metrics: true
+metrics_output: "metrics.json"
